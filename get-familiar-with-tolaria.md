@@ -10,7 +10,7 @@ Use this checklist as a 15–20 minute tour of Tolaria. Every link opens a real 
 
 `Cmd+click` on wikilinks to navigate 👇
 
-- [ ] **Read the** [[tolaria-principles|Tolaria Principles]] — understand the core philosophy
+- [ ] **Read the** [[k8s|Tolaria Principles]] — understand the core philosophy
 - [ ] **Explore the** [[tolaria-sidebar]] — learn Inbox, All Notes, Archive, Favorites, Types, Folders
 - [ ] **Browse the** [[tolaria-note-list]] — sorting, display properties, search within list
 - [ ] **Try the** [[tolaria-editor|Editor]] and [[editor-playground]] — rich vs raw mode, callouts, blocks, code, highlights, and collapsible sections
