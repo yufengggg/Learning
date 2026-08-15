@@ -7,6 +7,8 @@ date: 2026-08-14
 ---
 [https://ithelp.ithome.com.tw/m/articles/10395745](https://ithelp.ithome.com.tw/m/articles/10395745)
 
+[https://ithelp.ithome.com.tw/articles/10264406](https://ithelp.ithome.com.tw/articles/10264406)
+
 # K8S
 
 ## 什麼是K8S?
@@ -54,3 +56,5 @@ Kubernetes Cluster
 > **Docker：把程式裝進 Container。
 > Kubernetes：管理大量 Container。
 > Kubernetes Cluster：實際被 Kubernetes 統一管理的整組機器**
+
+![](attachments/1786793218620-iOxJNAH.png)

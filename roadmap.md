@@ -84,3 +84,13 @@ Hello World
 
 - docker desktop 無法順利啟動
   - wsl是舊版，重新安裝
+- 本地-環境變數傳入
+  - supabase
+  - .dockerignore
+
+```
+docker: --env-file: open .env: The system cannot find the file specified.
+```
+
+- 待釐清
+  - 環境變數注入時間
