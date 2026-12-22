@@ -57,4 +57,4 @@ Kubernetes Cluster
 > Kubernetes：管理大量 Container。
 > Kubernetes Cluster：實際被 Kubernetes 統一管理的整組機器**
 
-![](attachments/1786793218620-iOxJNAH.png)
+![](../../attachments/1786793218620-iOxJNAH.png)

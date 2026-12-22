@@ -158,8 +158,8 @@ Layer cache、lock file、Multi-stage build、縮小 runtime image、非 root、
 
 - docker build
 
-![image.png](attachments/1786791651490-image.png)
+![image.png](../../attachments/1786791651490-image.png)
 
-![image.png](attachments/1786791807976-image.png)
+![image.png](../../attachments/1786791807976-image.png)
 
 [https://ithelp.ithome.com.tw/articles/10329119](https://ithelp.ithome.com.tw/articles/10329119)
