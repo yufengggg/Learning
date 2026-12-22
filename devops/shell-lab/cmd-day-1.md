@@ -38,7 +38,9 @@ set "service=demo web"
 type cmd-status.txt
 ```
 
-`set` 設定變數，`%service%` 取出其值。把重新導向放在 `echo` 前面，可以避免把運算子前的空格寫進檔案。 `>` 建立或覆寫檔案，`>>` 在檔案末尾附加。
+`set` 設定變數，`%service%` 取出其值。把重新導向放在 `echo` 前面，可以避免把運算子前的空格寫進檔案。 
+
+`>` 建立或覆寫檔案，`>>` 在檔案末尾附加。
 
 ```text
 service=demo web
