@@ -15,7 +15,7 @@ related_to:
 
 | 日期 | 讀書與實作 | 當週完成條件 |
 | --- | --- | --- |
-| 12/22–12/27 | Linux、Shell、Git 與網路基礎 | 在 WSL2 或 Linux VM 用 Git 提交程式，能用 curl、dig、ss 分辨 HTTP、DNS 和埠問題。 |
+| 12/22–12/27 | Shell、Linux 與網路基礎 | 在 WSL2 或 Linux VM 寫出 HTTP 健康檢查腳本，並用 curl、dig、ss 分辨 HTTP、DNS 和埠問題。每日進度見下節。 |
 | 12/28–01/03 | Python Web 與測試 | 建 App Repo，提供回傳 Hello World 或 JSON 的端點，另加健康檢查端點與基本測試。 |
 | 01/04–01/10 | Docker 與 Registry | 寫 Dockerfile，用 commit SHA 標記映像。推送映像後，在另一個環境拉取並執行。 |
 | 01/11–01/17 | GitLab CI | 推送 main 後自動測試、建置和發佈映像。驗證測試失敗時會停止發佈。 |
@@ -32,6 +32,19 @@ related_to:
 | 03/29–03/31 | 緩衝 | 處理最後的權限、文件或部署問題，並重跑受影響的驗收項目。 |
 
 工具先採用 **kind、GitLab CI、Kustomize、Argo CD**，Registry 可用 GitLab Container Registry。每週安排 2 小時讀文件、4–6 小時實作、2 小時重跑與寫筆記。進度落後時，優先完成雙 Repo 自動部署與交付文件，監控工具可順延。
+
+## 第一週每日進度（12/22–12/27）
+
+每天約 75–90 分鐘，在 WSL2 Ubuntu 或 Linux VM 的 `~/devops-lab` 操作。你已有 Git 基礎，第一週集中在 Shell、Linux 和 Networking。
+
+| 日期 | 實作 | 驗收 | 參考網站 |
+| --- | --- | --- | --- |
+| 12/22 | Shell 變數、引號與重新導向。用 `printf` 搭配 `>` 寫入服務名稱，再用 `>>` 附加狀態。 | `cat` 顯示兩行，名稱中的空格保留。把第二次寫入改成 `>` 後驗證原內容被覆寫。 | [GNU Bash 手冊](https://www.gnu.org/software/bash/manual/bash.pdf) 的 Quoting 和 Redirections |
+| 12/23 | 將指令寫成 `.sh`，用 `$1` 接收檔名，以 `cat` 讀取它。分別傳入存在與不存在的檔案。 | 用 `bash` 執行腳本，並立即用 `echo $?` 查結束碼。成功為 `0`，失敗為非 `0`。 | [GNU Bash 手冊](https://www.gnu.org/software/bash/manual/bash.pdf) 的 Shell Scripts、Positional Parameters 和 Exit Status |
+| 12/24 | Linux 路徑、檔案與權限。用 `pwd`、`ls -l`、`cp`、`mv` 操作檔案，加上 Bash shebang 並用 `chmod u+x` 設定執行權限。 | 能從 `ls -l` 指出擁有者的執行權限，並用 `./腳本名稱` 直接執行昨天的腳本。 | [Ubuntu Linux 命令列入門](https://ubuntu.com/tutorials/command-line-for-beginners) |
+| 12/25 | Linux 程序。在一個終端機執行 `python3 -m http.server 8000 --bind 127.0.0.1`，在另一個終端機用 `ps -ef` 找程序。 | 能找出 PID。在服務終端機按 `Ctrl+C` 後，用 `ps` 確認程序已退出。 | [Ubuntu Linux 命令列入門](https://ubuntu.com/tutorials/command-line-for-beginners) 與本機 `man ps` |
+| 12/26 | Networking。用 `dig example.com` 看 DNS，用 `ss -ltn 'sport = :8000'` 看監聽埠，再用 `curl -i` 檢查本機服務。另試不存在的路徑與停止服務後的連線。 | 能分辨 DNS 查詢結果、正常 HTTP `200`、路徑錯誤 `404` 和 TCP 連線失敗，並說明各自要看哪個指令。 | [BIND dig 手冊](https://bind9.readthedocs.io/en/latest/manpages.html#dig-dns-lookup-utility)、[ss 手冊](https://man7.org/linux/man-pages/man8/ss.8.html)、[everything curl 的 HTTP 回應](https://everything.curl.dev/http/response.html) |
+| 12/27 | 整合練習。寫 `check-health.sh`，以 URL 為參數，用 `curl --fail --silent --show-error --max-time 5` 檢查 HTTP，保留 curl 結束碼。 | 驗證正常回應為 `0`、HTTP `404` 為 `22`。服務停止且無程序監聽時，預期連線失敗為 `7`。記下觀察到的輸出。 | [curl 指令手冊](https://curl.se/docs/manpage.html) 的 `--fail` 和 Exit Codes |
 
 ## GitOps 任務交付清單
 
