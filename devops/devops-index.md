@@ -6,5 +6,5 @@ type: Learning
 
 - `containers/` · [[Docker]]
 - `kubernetes/` · [[K8S]]
-- `gitops/` · [[【DevOps 工程師實作測驗：GitOps 基礎架構建置】]]
-- `roadmap/` · [[Roadmap]]
+- `gitops/` · [[devops/gitops/devops-工程師實作測驗-gitops-基礎架構建置]]
+- `roadmap/` · [[devops/roadmap]]
