@@ -2,50 +2,48 @@
 type: Learning
 related_to:
   - "[[devops-index]]"
-  - "[[Roadmap]]"
+  - "[[devops/roadmap]]"
   - "[[Docker]]"
   - "[[K8S]]"
 ---
 
-# DevOps 入門與 CKA／CKS 備考計畫
+# DevOps 基礎訓練與 GitOps 實作計畫
 
-**期間：2026/12/22–2027/03/31。** 以每週 8–10 小時規劃。3 月底前能獨立交付與維運一個小服務，並完成 CKA 模考與 CKS 基礎實作。你寫的「CFS」暫按附圖所列的 **CKS（Certified Kubernetes Security Specialist）** 排程，待確認。CNCF 規定須先通過 CKA 才能應試 CKS。 [CNCF CKS](https://www.cncf.io/training/certification/cks/)
+**2027/03/31 前的目標**是完成 DevOps 基礎訓練，並交付 [[devops-工程師實作測驗-gitops-基礎架構建置]]。沿用每週 8–10 小時的估算，把同一個 Python Web 服務從本機開發一路做到 GitOps 自動部署。CKA 和 CKS 從 4 月起另行備考。
 
 ## 每週時程
 
-| 日期 | 讀書主題 | 動手做與驗收 |
+| 日期 | 讀書與實作 | 當週完成條件 |
 | --- | --- | --- |
-| 12/22–12/27 | Linux、Shell、Git 與網路基礎 | 準備 Windows 上的 WSL2 或 Linux VM。用 Git 建小專案，寫健康檢查腳本，用 `curl`、`dig`、`ss` 判斷服務、DNS 和埠是否正常。 |
-| 12/28–01/03 | Docker image、container、registry | 沿用 [[Roadmap]] 的 Python Web 練習。寫 Dockerfile，從乾淨環境建置映像，以 commit SHA 標記並推到 registry。 |
-| 01/04–01/10 | GitLab CI、Runner、artifact | 建 pipeline 執行測試、保存測試報告及發佈映像。驗證測試失敗時不發佈，修正後再跑通。 |
-| 01/11–01/17 | Kubernetes API、Deployment、Service | 用 kind 練部署，加入 ConfigMap、readiness probe 與資源設定。讓 pipeline 產出的映像能部署、更新和回滾。 |
-| 01/18–01/24 | CKA 安裝與管理 | 用 Linux VM 練 kubeadm 建置和加入節點，操作 kubeconfig、RBAC、節點 drain 與叢集升級。 |
-| 01/25–01/31 | CKA 工作負載與排程 | 練 requests／limits、HPA、affinity、taints／tolerations、Helm 與 Kustomize。驗證 Pod 排到預期節點與版本更新成功。 |
-| 02/01–02/07 | CKA 服務與網路 | 練 Service、CoreDNS、Ingress、Gateway API 和 NetworkPolicy。用支援 NetworkPolicy 的 CNI 驗證允許與拒絕規則。 |
-| 02/08–02/14 | CKA 儲存 | 練 PV、PVC、StorageClass 與資料保留。重建 Pod 後確認資料仍在，修復一個 PVC Pending 案例。 |
-| 02/15–02/21 | CKA 故障排除 | 在練習環境處理錯誤的 image tag、Service selector 和 kubelet 設定。用事件、日誌及服務探測確認修復。 |
-| 02/22–02/28 | 可觀測性與維運 | 用 Prometheus 收集指標，Grafana 顯示服務狀態，測試一條告警。整理 log、告警、回滾及驗證步驟。 |
-| 03/01–03/07 | CKA 第一次模考 | 計時 120 分鐘，依大綱標記錯題。隔天從乾淨環境重做錯題並記下驗證指令。 |
-| 03/08–03/14 | CKA 第二次模考與補弱 | 換一組題計時演練。重做最弱領域，符合下方門檻後安排正式考試。 |
-| 03/15–03/21 | CKA 應試窗口、CKS 基礎 | 符合門檻時安排 CKA。用 RBAC、Pod Security Admission、securityContext 與 NetworkPolicy 加固同一服務並驗證規則。 |
-| 03/22–03/28 | CKS 供應鏈與執行期安全 | 用 Trivy 掃描映像並在 CI 設定檢查門檻，練習閱讀 Kubernetes 稽核記錄及 Falco 告警。若 CKA 尚未就緒，優先補 CKA 弱項。 |
-| 03/29–03/31 | 專案驗收與補課 | 依 README 從乾淨環境重跑全流程，演練一次部署失敗後的診斷與回滾，盤點 CKA 應試狀態與 CKS 待補項目。 |
+| 12/22–12/27 | Linux、Shell、Git 與網路基礎 | 在 WSL2 或 Linux VM 用 Git 提交程式，能用 curl、dig、ss 分辨 HTTP、DNS 和埠問題。 |
+| 12/28–01/03 | Python Web 與測試 | 建 App Repo，提供回傳 Hello World 或 JSON 的端點，另加健康檢查端點與基本測試。 |
+| 01/04–01/10 | Docker 與 Registry | 寫 Dockerfile，用 commit SHA 標記映像。推送映像後，在另一個環境拉取並執行。 |
+| 01/11–01/17 | GitLab CI | 推送 main 後自動測試、建置和發佈映像。驗證測試失敗時會停止發佈。 |
+| 01/18–01/24 | 本地 Kubernetes 與 kubectl | 用 kind 建叢集，練 Deployment、Service、日誌、事件和 rollout。 |
+| 01/25–01/31 | GitOps Repo 與 Kustomize | 建立獨立 Repo，管理 Deployment、Service 和 Ingress。安裝相容的 Ingress controller，從叢集外用 curl 驗證路由。 |
+| 02/01–02/07 | Kubernetes 健康檢查與資源設定 | 設定 startupProbe、readinessProbe、livenessProbe、requests、limits 和 replicas。用 Pod 狀態與事件驗證行為，記錄資源配置依據。 |
+| 02/08–02/14 | Argo CD | 在本地叢集安裝 Argo CD，建立指向 GitOps Repo 的 Application 並啟用自動同步。提交配置變更後確認應用程式顯示 Synced 與 Healthy。 |
+| 02/15–02/21 | CI 自動更新部署版本 | App Repo 的流水線在成功推送映像後，自動將新 tag commit 到 GitOps Repo。用 CI 保護變數保存憑證，並驗證失敗的建置不會更新部署版本。 |
+| 02/22–02/28 | 端到端整合與排錯 | 改變 API 回應並推送 main，同時核對 CI 紀錄、Registry tag、GitOps commit、Argo CD 同步和 Ingress 回應。 |
+| 03/01–03/07 | 維運與回滾 | 從 CI 日誌、Argo CD 狀態、Pod 日誌與事件定位部署問題。還原 GitOps commit，確認舊版回應恢復。可用剩餘時間補 Prometheus 和 Grafana 入門。 |
+| 03/08–03/14 | 交付文件與乾淨環境重跑 | 在 GitOps Repo 完成 README、架構圖和實作心得，依文件從乾淨叢集重建並修正遺漏步驟。 |
+| 03/15–03/21 | 模擬交付 | 核對兩個 Repo 的內容和評閱權限，完整演示一次推送到自動部署，再演示回滾。 |
+| 03/22–03/28 | 預留修正與交付 | 修正重跑或演示發現的問題，備妥兩個 Repo 連結與 README，目標在 03/28 前交付。 |
+| 03/29–03/31 | 緩衝 | 處理最後的權限、文件或部署問題，並重跑受影響的驗收項目。 |
 
-## 讀書節奏與備考門檻
+工具先採用 **kind、GitLab CI、Kustomize、Argo CD**，Registry 可用 GitLab Container Registry。每週安排 2 小時讀文件、4–6 小時實作、2 小時重跑與寫筆記。進度落後時，優先完成雙 Repo 自動部署與交付文件，監控工具可順延。
 
-- 每週安排 2 小時讀官方文件、4 小時操作、2 小時計時重做。多出的 1–2 小時用於補弱。每次練習記下題目、耗時、卡點和驗證結果。
-- CKA 每週保留一次排錯練習。官方大綱中故障排除占 30%，叢集架構與安裝占 25%，網路占 20%，工作負載占 15%，儲存占 10%。考前重查官方版本與允許使用的文件。 [CNCF CKA](https://www.cncf.io/training/certification/cka/)
-- CKA 自訂門檻為連續兩套不同的 120 分鐘模考皆達 80%，並能確認每題的 context、namespace 與結果。未達門檻就用一週補弱並重測。
-- 4 月起以 4–6 週備考 CKS，依序補齊叢集與主機加固、工作負載隔離、供應鏈安全、監控與執行期安全，再做兩次限時模考。正式應試排在通過 CKA 之後。 [CNCF 考試大綱](https://github.com/cncf/curriculum)
+## GitOps 任務交付清單
 
-## 3 月底驗收清單
+- [ ] **App Repo 連結**含 Web 程式、Dockerfile 與 CI 設定。推送指定分支會自動建置、推送映像，再更新 GitOps Repo 的 tag。
+- [ ] **GitOps Repo 連結**含 Kustomize 資源與 Argo CD Application 宣告。Deployment、Service、Ingress 皆已配置，Deployment 具備三種 probes、requests、limits 與 replicas。
+- [ ] **GitOps Repo 的 README.md**含架構圖，呈現 CI、Registry、雙 Repo 互動與 Argo CD 自動同步。記錄實作挑戰、查找的資料、解法和驗證結果，並附上重建與演示步驟。
+- [ ] 評閱者可存取兩個 Repo。從乾淨環境演示推送程式碼後，Argo CD 自動部署新版本，並能透過 Ingress 驗證回應與回滾結果。
 
-- [ ] 從乾淨環境依 README 建置服務。GitLab CI 能測試、發佈可追溯的映像，並用該映像部署到 Kubernetes。
-- [ ] 能示範查日誌、看指標與告警、定位問題、回滾及驗證恢復。
-- [ ] 完成兩套 CKA 限時模考，記錄分數、補強項目及應試日期。
-- [ ] 完成 CKS 基礎練習，留下 RBAC、NetworkPolicy、映像掃描及稽核記錄的驗證結果。
+## 4 月後備考
 
-## 參考資料與後續主題
+- **4 月起準備 CKA**。依官方大綱練叢集安裝與維護、工作負載與排程、服務與網路、儲存及故障排除。完成兩次限時模考並穩定達到自訂門檻後再安排考試。 [CNCF CKA](https://www.cncf.io/training/certification/cka/)
+- **CKA 之後準備 CKS 應試**。沿用 GitOps 專案練 RBAC、NetworkPolicy、工作負載加固、映像掃描及稽核，依官方大綱補足其他領域。正式應試須先通過 CKA。 [CNCF CKS](https://www.cncf.io/training/certification/cks/)
 
-- [roadmap.sh DevOps Beginner](https://roadmap.sh/devops-beginner) 作為初學主題索引。搭配附圖，優先串起基礎、容器、CI/CD、Kubernetes 和維運。
-- 4 月後再安排 Terraform、Ansible、單一雲平台與 Argo CD。OpenShift 和 Backstage 視工作需求加入。
+基礎課程順序參考 [roadmap.sh DevOps Beginner](https://roadmap.sh/devops-beginner)，實作範圍與交付要求以指定的 GitOps 任務筆記為準。
+
