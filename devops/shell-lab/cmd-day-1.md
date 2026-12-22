@@ -3,7 +3,7 @@ type: Learning
 related_to: "[[git-bash]]"
 ---
 
-# 命令提示字元（CMD） 第一天實作
+# 命令提示字元（CMD）
 
 在 Windows 開啟命令提示字元（CMD），逐行執行以下指令。
 
@@ -56,7 +56,7 @@ type cmd-status.txt
 
 ## 驗收清單
 
-- [ ] 目前路徑以 `devops\shell-lab` 結尾。
+- [x] 目前路徑以 `devops\shell-lab` 結尾。
 - [ ] 第 2 步顯示兩行，且 `demo web` 的空格保留。
 - [ ] 第 3 步覆寫後只剩 `status=stopped`。
 - [ ] 能用上一層與相對路徑在 `devops` 和 `shell-lab` 之間切換。

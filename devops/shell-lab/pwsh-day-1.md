@@ -3,7 +3,7 @@ type: Learning
 related_to: "[[git-bash]]"
 ---
 
-# PowerShell（pwsh） 第一天實作
+# PowerShell（pwsh）
 
 在 Windows 開啟PowerShell（pwsh），逐行執行以下指令。
 
