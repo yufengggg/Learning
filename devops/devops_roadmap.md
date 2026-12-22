@@ -1,7 +1,7 @@
 ---
 type: Learning
 related_to:
-  - "[[devops-index]]"
+  - "[[devops/devops-學習索引]]"
   - "[[devops/roadmap]]"
   - "[[Docker]]"
   - "[[K8S]]"
