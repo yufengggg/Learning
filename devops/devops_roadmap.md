@@ -49,7 +49,7 @@ related_to:
 ### 12/22 練習進度
 
 - [x] CMD。已練習 `set`、`%service%`、`>`、`>>` 和 `type`。
-- [ ] Git Bash。依 [[git-bash]] 完成同一組練習，用 `bash-status.txt` 作為輸出檔名。驗收時先看到 `service=demo web` 與 `status=ready` 兩行，再用 `>` 覆寫並確認只剩 `status=stopped`。
+- [x] Git Bash。依 [[git-bash]] 完成同一組練習，用 `bash-status.txt` 作為輸出檔名。驗收時先看到 `service=demo web` 與 `status=ready` 兩行，再用 `>` 覆寫並確認只剩 `status=stopped`。
 
 ## GitOps 任務交付清單
 
