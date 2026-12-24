@@ -132,6 +132,39 @@ wc -c < result.txt
 2. `echo $?` 顯示 `2`，對應腳本中的 `exit 2`。請在執行腳本後立刻查詢。
 3. `wc -c < result.txt` 顯示 `0`，表示檔案有零個位元組。這次腳本只送出了標準錯誤訊息。
 
+### 分開儲存標準輸出與標準錯誤
+
+兩個通道在這個練習中預設都顯示在終端機。透過重新導向，可以分開查看各自收到的內容。
+
+| 通道 | 這支腳本的例子 | 寫入檔案 |
+| --- | --- | --- |
+| 標準輸出（stdout，編號 `1`） | `cat` 成功讀取的檔案內容 | `> result.txt` |
+| 標準錯誤（stderr，編號 `2`） | 缺少檔名時的用法提示 | `2> error.txt` |
+
+在 Git Bash 的練習目錄執行。兩個重新導向都會建立或覆寫指定的檔案。
+
+```bash
+bash read-file.sh > result.txt 2> error.txt
+echo $?
+wc -c < result.txt
+cat error.txt
+```
+
+- `echo $?` 應顯示 `2`，表示腳本遇到缺少檔名的情況。
+- `wc -c < result.txt` 應顯示 `0`，表示標準輸出檔是空的。
+- `cat error.txt` 應顯示 `Usage: bash read-file.sh FILE`，表示用法提示已寫入標準錯誤檔。
+
+#### 四個寫法各自的作用
+
+| 寫法 | 在哪裡使用 | 作用 |
+| --- | --- | --- |
+| `exit 2` | `read-file.sh` 內 | 結束腳本，將結束碼 `2` 回傳給呼叫它的 Shell。 |
+| `echo $?` | 終端機，緊接在腳本執行後 | `$?` 取出腳本的結束碼，`echo` 將它印到終端機。 |
+| `>&2` | `read-file.sh` 內的 `printf` 後 | 將用法提示送到標準錯誤（stderr，編號 `2`）。 |
+| `2> error.txt` | 終端機，附在執行腳本的指令上 | 將腳本的標準錯誤寫入 `error.txt`，所以檔案裡會出現用法提示。 |
+
+這個範例中，`exit 2` 讓 `echo $?` 顯示 `2`。`>&2` 和 `2> error.txt` 接力把用法提示寫進 `error.txt`。
+
 ### 加練驗收
 
 在 Git Bash 逐行執行。請確認 `bash-status.txt` 存在，且 `day23-missing.txt` 不存在。每次跑完腳本後立刻查 `$?`。
