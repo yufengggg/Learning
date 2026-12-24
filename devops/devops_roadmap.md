@@ -35,16 +35,21 @@ related_to:
 
 ## 第一週每日進度（12/22–12/27）
 
-每天約 75–90 分鐘，在 WSL2 Ubuntu 或 Linux VM 的 `~/devops-lab` 操作。你已有 Git 基礎，第一週集中在 Shell、Linux 和 Networking。
+每天約 75–90 分鐘。12/22 在 Windows 的 `devops/shell-lab` 用 CMD 和 Git Bash 操作。後續 Linux 與 Networking 練習使用 WSL2 Ubuntu 或 Linux VM 的 `~/devops-lab`。你已有 Git 基礎，第一週集中在 Shell、Linux 和 Networking。
 
 | 日期 | 實作 | 驗收 | 參考網站 |
 | --- | --- | --- | --- |
-| 12/22 | Shell 變數、引號與重新導向。用 `printf` 搭配 `>` 寫入服務名稱，再用 `>>` 附加狀態。 | `cat` 顯示兩行，名稱中的空格保留。把第二次寫入改成 `>` 後驗證原內容被覆寫。 | [GNU Bash 手冊](https://www.gnu.org/software/bash/manual/bash.pdf) 的 Quoting 和 Redirections |
+| 12/22 | **CMD＋Bash**。用兩種 Shell 練變數、引號與重新導向。CMD 用 `%service%` 與 `echo`，Git Bash 用 `"$service"` 與 `printf`。 | 先用 `>` 寫入服務名稱，再用 `>>` 追加狀態。用 `type` 或 `cat` 確認兩行，再驗證 `>` 覆寫後只剩一行。 | [[命令提示字元-cmd]]、[[git-bash]]、[GNU Bash 手冊](https://www.gnu.org/software/bash/manual/bash.pdf) 的 Quoting 和 Redirections |
 | 12/23 | 將指令寫成 `.sh`，用 `$1` 接收檔名，以 `cat` 讀取它。分別傳入存在與不存在的檔案。 | 用 `bash` 執行腳本，並立即用 `echo $?` 查結束碼。成功為 `0`，失敗為非 `0`。 | [GNU Bash 手冊](https://www.gnu.org/software/bash/manual/bash.pdf) 的 Shell Scripts、Positional Parameters 和 Exit Status |
 | 12/24 | Linux 路徑、檔案與權限。用 `pwd`、`ls -l`、`cp`、`mv` 操作檔案，加上 Bash shebang 並用 `chmod u+x` 設定執行權限。 | 能從 `ls -l` 指出擁有者的執行權限，並用 `./腳本名稱` 直接執行昨天的腳本。 | [Ubuntu Linux 命令列入門](https://ubuntu.com/tutorials/command-line-for-beginners) |
 | 12/25 | Linux 程序。在一個終端機執行 `python3 -m http.server 8000 --bind 127.0.0.1`，在另一個終端機用 `ps -ef` 找程序。 | 能找出 PID。在服務終端機按 `Ctrl+C` 後，用 `ps` 確認程序已退出。 | [Ubuntu Linux 命令列入門](https://ubuntu.com/tutorials/command-line-for-beginners) 與本機 `man ps` |
 | 12/26 | Networking。用 `dig example.com` 看 DNS，用 `ss -ltn 'sport = :8000'` 看監聽埠，再用 `curl -i` 檢查本機服務。另試不存在的路徑與停止服務後的連線。 | 能分辨 DNS 查詢結果、正常 HTTP `200`、路徑錯誤 `404` 和 TCP 連線失敗，並說明各自要看哪個指令。 | [BIND dig 手冊](https://bind9.readthedocs.io/en/latest/manpages.html#dig-dns-lookup-utility)、[ss 手冊](https://man7.org/linux/man-pages/man8/ss.8.html)、[everything curl 的 HTTP 回應](https://everything.curl.dev/http/response.html) |
 | 12/27 | 整合練習。寫 `check-health.sh`，以 URL 為參數，用 `curl --fail --silent --show-error --max-time 5` 檢查 HTTP，保留 curl 結束碼。 | 驗證正常回應為 `0`、HTTP `404` 為 `22`。服務停止且無程序監聽時，預期連線失敗為 `7`。記下觀察到的輸出。 | [curl 指令手冊](https://curl.se/docs/manpage.html) 的 `--fail` 和 Exit Codes |
+
+### 12/22 練習進度
+
+- [x] CMD。已練習 `set`、`%service%`、`>`、`>>` 和 `type`。
+- [ ] Git Bash。依 [[git-bash]] 完成同一組練習，用 `bash-status.txt` 作為輸出檔名。驗收時先看到 `service=demo web` 與 `status=ready` 兩行，再用 `>` 覆寫並確認只剩 `status=stopped`。
 
 ## GitOps 任務交付清單
 
