@@ -46,10 +46,12 @@ related_to:
 | 12/26 | Networking。用 `dig example.com` 看 DNS，用 `ss -ltn 'sport = :8000'` 看監聽埠，再用 `curl -i` 檢查本機服務。另試不存在的路徑與停止服務後的連線。 | 能分辨 DNS 查詢結果、正常 HTTP `200`、路徑錯誤 `404` 和 TCP 連線失敗，並說明各自要看哪個指令。 | [BIND dig 手冊](https://bind9.readthedocs.io/en/latest/manpages.html#dig-dns-lookup-utility)、[ss 手冊](https://man7.org/linux/man-pages/man8/ss.8.html)、[everything curl 的 HTTP 回應](https://everything.curl.dev/http/response.html) |
 | 12/27 | 整合練習。寫 `check-health.sh`，以 URL 為參數，用 `curl --fail --silent --show-error --max-time 5` 檢查 HTTP，保留 curl 結束碼。 | 驗證正常回應為 `0`、HTTP `404` 為 `22`。服務停止且無程序監聽時，預期連線失敗為 `7`。記下觀察到的輸出。 | [curl 指令手冊](https://curl.se/docs/manpage.html) 的 `--fail` 和 Exit Codes |
 
-### 12/22 練習進度
+### 12/22–12/24 練習進度
 
 - [x] CMD。已練習 `set`、`%service%`、`>`、`>>` 和 `type`。
 - [x] Git Bash。依 [[git-bash]] 完成同一組練習，用 `bash-status.txt` 作為輸出檔名。驗收時先看到 `service=demo web` 與 `status=ready` 兩行，再用 `>` 覆寫並確認只剩 `status=stopped`。
+- [x] 12/23 Bash 腳本。完成 [[bash-day-2]]，用 `$1` 接收檔名並用 `echo $?` 驗證成功與失敗。
+- [ ] 12/24 Linux 檔案與權限。練習複製、改名、讀取權限及直接執行 Bash 腳本。
 
 ## GitOps 任務交付清單
 

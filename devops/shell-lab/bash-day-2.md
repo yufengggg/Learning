@@ -90,3 +90,63 @@ printf 'exit=%d\n' "$?"
 - [ ] 傳入 `bash-status.txt` 時看得到檔案內容，立刻執行 `echo $?` 得到 `0`。
 - [ ] 傳入不存在的檔名時看得到錯誤訊息，立刻執行 `echo $?` 得到非 `0`。
 - [ ] 能解釋 `$1` 代表哪個參數，以及為什麼要在腳本執行後立刻查 `$?`。
+
+## 沒傳檔名時顯示用法
+
+在 `read-file.sh` 的 `cat -- "$1"` 前加上參數檢查。完整腳本如下。
+
+```bash
+#!/usr/bin/env bash
+
+if [ "$#" -eq 0 ]; then
+    printf 'Usage: bash read-file.sh FILE\n' >&2
+    exit 2
+fi
+
+cat -- "$1"
+```
+
+- `if [ "$#" -eq 0 ]; then` 檢查是否沒有傳入參數。`$#` 是腳本收到的參數個數，`-eq` 比較兩個整數是否相等。條件成立才執行 `then` 裡的指令。
+- `printf 'Usage: bash read-file.sh FILE\n' >&2` 印出用法。`>&2` 把這行的輸出導向標準錯誤（檔案描述符 `2`）。在終端機通常仍會看到這行提示。
+- `exit 2` 立即結束腳本並回傳 `2`。這支腳本用 `2` 表示缺少參數，後面的 `cat` 不會執行。
+- `fi` 結束 `if` 區塊。有傳入檔名時，腳本會繼續執行 `cat -- "$1"`，由 `cat` 讀取檔案並回報結果。
+
+### 分辨標準錯誤與結束碼
+
+| 寫法 | 作用 |
+| --- | --- |
+| `>&2` | 把這條指令原本送到標準輸出（stdout，編號 `1`）的文字改送到標準錯誤（stderr，編號 `2`）。 |
+| `exit 2` | 結束腳本，將結束碼 `2` 回傳給呼叫它的 Shell。 |
+
+兩個 `2` 的用途不同。`>&2` 的 `2` 是輸出通道的編號，`exit 2` 的 `2` 是腳本選擇回報的執行結果。
+
+完成上面的加練腳本後，在 Git Bash 執行以下指令。`>` 會建立或覆寫 `result.txt`，請在練習目錄操作。
+
+```bash
+bash read-file.sh > result.txt
+echo $?
+wc -c < result.txt
+```
+
+1. 第一行只將標準輸出寫入 `result.txt`。因為沒有傳入檔名，用法提示會透過標準錯誤顯示在終端機。
+2. `echo $?` 顯示 `2`，對應腳本中的 `exit 2`。請在執行腳本後立刻查詢。
+3. `wc -c < result.txt` 顯示 `0`，表示檔案有零個位元組。這次腳本只送出了標準錯誤訊息。
+
+### 加練驗收
+
+在 Git Bash 逐行執行。請確認 `bash-status.txt` 存在，且 `day23-missing.txt` 不存在。每次跑完腳本後立刻查 `$?`。
+
+```bash
+bash read-file.sh
+echo $?
+
+bash read-file.sh bash-status.txt
+echo $?
+
+bash read-file.sh day23-missing.txt
+echo $?
+```
+
+- [ ] **沒傳檔名**。顯示 `Usage: bash read-file.sh FILE`，結束碼為 `2`。
+- [ ] **傳入存在的檔名**。顯示檔案內容，結束碼為 `0`。
+- [ ] **傳入不存在的檔名**。顯示 `cat` 的找不到檔案訊息，結束碼為非 `0`，通常是 `1`。
