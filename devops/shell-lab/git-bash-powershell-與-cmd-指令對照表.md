@@ -3,7 +3,7 @@ type: Learning
 related_to:
   - "[[git-bash]]"
   - "[[pwsh-day-1]]"
-  - "[[cmd-day-1]]"
+  - "[[devops/shell-lab/命令提示字元-cmd]]"
 ---
 
 # Git Bash、PowerShell 與 CMD 指令對照表
