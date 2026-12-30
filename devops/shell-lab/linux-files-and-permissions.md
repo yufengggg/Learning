@@ -25,6 +25,34 @@ wsl --install -d Ubuntu
 
 [Microsoft Learn：安裝 WSL](https://learn.microsoft.com/zh-tw/windows/wsl/install)
 
+## 從 PowerShell 啟動 Ubuntu
+
+在 **Windows PowerShell** 執行：
+
+```powershell
+wsl -d Ubuntu
+```
+
+`-d Ubuntu` 指定要啟動的 Linux 發行版。若 `wsl --list --verbose` 顯示 `* Ubuntu`，Ubuntu 就是預設發行版，也可以直接執行 `wsl`。`Stopped` 表示目前沒有執行，輸入啟動指令即可進入 Ubuntu。
+
+### 為什麼兩種啟動方式的 pwd 不同
+
+`pwd` 顯示目前所在的目錄。兩種方式都進入同一個 Ubuntu，起始目錄取決於啟動方式。
+
+| 啟動方式 | 起始目錄 |
+| --- | --- |
+| 從 Windows 開始功能表直接開啟 Ubuntu | 通常從 Linux 家目錄開始。這台電腦的 `pwd` 顯示 `/home/amy121232`。 |
+| 從 PowerShell 執行 `wsl -d Ubuntu` | WSL 通常會沿用 PowerShell 的目前目錄。從 `C:\Windows\System32` 啟動時，Ubuntu 裡的 `pwd` 會顯示 `/mnt/c/Windows/System32`。 |
+
+進入 Ubuntu 後，執行以下指令切回 Linux 家目錄，再確認所在位置。
+
+```bash
+cd ~
+pwd
+```
+
+`~` 代表目前 Linux 使用者的家目錄。兩種啟動方式執行後，這台電腦的 `pwd` 都應顯示 `/home/amy121232`。
+
 ## 在 Ubuntu 練習檔案操作
 
 以下指令在 **Ubuntu 終端機**執行。先把昨天的腳本複製到 Linux 家目錄，接下來都操作這份副本。
