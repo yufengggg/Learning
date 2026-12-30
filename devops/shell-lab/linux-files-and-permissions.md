@@ -1,0 +1,72 @@
+---
+type: Learning
+related_to:
+  - "[[devops_roadmap]]"
+  - "[[bash-day-2]]"
+---
+
+# 12/24 Linux 檔案與權限練習
+
+WSL 是 Windows 提供的 Linux 執行環境，Ubuntu 是安裝在 WSL 裡的 Linux 發行版。
+
+## 確認與安裝 WSL 和 Ubuntu
+
+1. 在 **Windows PowerShell** 執行 `wsl --list --verbose`。如果清單有 Ubuntu，就可以直接開啟它。
+2. 如果 Windows 提示尚未安裝 WSL，從開始功能表以**系統管理員身分**開啟 PowerShell，執行下列指令。安裝後依提示重新啟動 Windows。
+
+```powershell
+wsl --install -d Ubuntu
+```
+
+`-d` 是 `--distribution` 的簡寫，用來指定要安裝的 **Linux 發行版**。這裡指定的是 `Ubuntu`。
+
+3. 從開始功能表開啟 **Ubuntu**。第一次啟動時，依提示建立 Linux 使用者名稱和密碼。輸入密碼時，畫面不會顯示字元。
+4. 回到 PowerShell 執行 `wsl --list --verbose`，確認清單有 Ubuntu，`VERSION` 是 `2`。再切回 Ubuntu 終端機執行 `pwd`，通常會顯示 `/home/你的Linux帳號`。
+
+[Microsoft Learn：安裝 WSL](https://learn.microsoft.com/zh-tw/windows/wsl/install)
+
+## 在 Ubuntu 練習檔案操作
+
+以下指令在 **Ubuntu 終端機**執行。先把昨天的腳本複製到 Linux 家目錄，接下來都操作這份副本。
+
+```bash
+mkdir -p ~/devops-lab/permissions
+cd ~/devops-lab/permissions
+pwd
+cp "/mnt/c/Users/amy12/Documents/Learning/devops/shell-lab/read-file.sh" .
+
+printf 'status=ready\n' > status.txt
+cp status.txt status-copy.txt
+mv status-copy.txt status-backup.txt
+ls -l
+cat status-backup.txt
+```
+
+`/mnt/c/` 對應 Windows 的 C 槽，`cp` 最後的 `.` 代表目前目錄。`cp` 保留原檔並建立副本，`mv` 將副本改名。預期能看到原檔和改名後的副本，且 `cat` 印出 `status=ready`。
+
+## 觀察執行權限
+
+```bash
+chmod u-x read-file.sh
+ls -l read-file.sh
+./read-file.sh status-backup.txt
+```
+
+`u-x` 移除檔案擁有者的執行權限。以 `-rw-r--r--` 為例，第一格是檔案類型，接著的 `rw-` 是擁有者的讀、寫、執行權限。此時直接執行腳本，預期出現 `Permission denied`。
+
+```bash
+chmod u+x read-file.sh
+ls -l read-file.sh
+./read-file.sh status-backup.txt
+echo $?
+```
+
+`u+x` 加回擁有者的執行權限，剛才的 `rw-` 應變成 `rwx`。預期先印出 `status=ready`，再印出結束碼 `0`。若錯誤訊息提到 `bash\r`，依 [[bash-day-2]] 的步驟將腳本副本存成 LF 後再試。
+
+## 驗收清單
+
+- [ ] PowerShell 的 `wsl --list --verbose` 列出 Ubuntu，版本是 `2`。
+- [ ] 在 Ubuntu 執行 `pwd`，路徑以 `/devops-lab/permissions` 結尾。
+- [ ] `status.txt` 和 `status-backup.txt` 都存在，內容都是 `status=ready`。
+- [ ] 能從 `ls -l` 指出擁有者的執行權限在哪一格。
+- [ ] 移除 `x` 會出現 `Permission denied`。加回 `x` 後可直接執行腳本，讀到內容且結束碼為 `0`。
