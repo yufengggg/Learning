@@ -1,6 +1,7 @@
 ---
 title: K8S
 type: Learning
+belongs_to: "[[devops/devops-學習索引]]"
 tags: [devops/K8S]
 status: active
 date: 2026-08-14

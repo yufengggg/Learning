@@ -1,5 +1,6 @@
 ---
 type: Learning
+belongs_to: "[[devops_roadmap]]"
 ---
 
 # 【DevOps 工程師實作測驗：GitOps 基礎架構建置】

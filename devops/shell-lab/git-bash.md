@@ -1,6 +1,6 @@
 ---
 type: Learning
-related_to: "[[devops_roadmap]]"
+belongs_to: "[[devops_roadmap]]"
 ---
 
 # Git Bash

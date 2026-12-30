@@ -1,8 +1,9 @@
 ---
 type: Learning
+belongs_to: "[[devops_roadmap]]"
 related_to:
   - "[[git-bash]]"
-  - "[[pwsh-day-1]]"
+  - "[[devops/shell-lab/powershell-pwsh]]"
   - "[[devops/shell-lab/命令提示字元-cmd]]"
 ---
 

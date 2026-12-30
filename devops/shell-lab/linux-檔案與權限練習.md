@@ -1,11 +1,11 @@
 ---
 type: Learning
+belongs_to: "[[devops_roadmap]]"
 related_to:
-  - "[[devops_roadmap]]"
   - "[[bash-day-2]]"
 ---
 
-# 12/24 Linux 檔案與權限練習
+#  Linux 檔案與權限練習
 
 WSL 是 Windows 提供的 Linux 執行環境，Ubuntu 是安裝在 WSL 裡的 Linux 發行版。
 
@@ -74,13 +74,28 @@ cat status-backup.txt
 
 ## 觀察執行權限
 
+### 拆解 `-rwxr-xr-x`
+
+把 `ls -l` 左側的十個字元拆成 `- rwx r-x r-x`。第一格是檔案類型，其餘九格是三組權限，每組順序都是讀取、寫入、執行。
+
+| 位置 | 對象 | 此例的意思 |
+| --- | --- | --- |
+| 第 1 格 `-` | 檔案類型 | 一般檔案。目錄會顯示 `d`。 |
+| 第 2–4 格 `rwx` | 擁有者 | 可以讀、寫、執行。 |
+| 第 5–7 格 `r-x` | 群組 | 可以讀和執行，寫入權限那格是 `-`。 |
+| 第 8–10 格 `r-x` | 其他人 | 可以讀和執行，寫入權限那格是 `-`。 |
+
+每組的 `r` 代表讀取、`w` 代表寫入、`x` 代表執行。權限格中的 `-` 表示沒有那一項權限。
+
 ```bash
 chmod u-x read-file.sh
 ls -l read-file.sh
 ./read-file.sh status-backup.txt
 ```
 
-`u-x` 移除檔案擁有者的執行權限。以 `-rw-r--r--` 為例，第一格是檔案類型，接著的 `rw-` 是擁有者的讀、寫、執行權限。此時直接執行腳本，預期出現 `Permission denied`。
+`u-x` 移除檔案擁有者的執行權限。從 `-rwxr-xr-x` 開始，執行後會變成 `-rw-r-xr-x`。此時以擁有者身分直接執行腳本，預期出現 `Permission denied`。
+
+![image.png](attachments/1798611274077-image.png)
 
 ```bash
 chmod u+x read-file.sh
@@ -89,7 +104,7 @@ ls -l read-file.sh
 echo $?
 ```
 
-`u+x` 加回擁有者的執行權限，剛才的 `rw-` 應變成 `rwx`。預期先印出 `status=ready`，再印出結束碼 `0`。若錯誤訊息提到 `bash\r`，依 [[bash-day-2]] 的步驟將腳本副本存成 LF 後再試。
+`u+x` 加回擁有者的執行權限，`-rw-r-xr-x` 會變回 `-rwxr-xr-x`。兩個指令都只改擁有者那組的執行格。預期先印出 `status=ready`，再印出結束碼 `0`。若錯誤訊息提到 `bash\r`，依 [[bash-day-2]] 的步驟將腳本副本存成 LF 後再試。
 
 ## 驗收清單
 

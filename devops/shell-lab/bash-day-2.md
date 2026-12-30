@@ -1,6 +1,5 @@
 ---
 type: Learning
-related_to: "[[devops_roadmap]]"
 belongs_to: "[[devops/shell-lab/git-bash]]"
 ---
 
