@@ -1,11 +1,10 @@
 ---
 type: Learning
-related_to:
-  - "[[devops/devops-基礎訓練與-gitops-實作計畫]]"
-  - "[[linux-files-and-permissions]]"
+belongs_to: "[[devops/devops-基礎訓練與-gitops-實作計畫]]"
+related_to: "[[Linux 檔案與權限練習]]"
 ---
 
-# 12/25 Linux 程序練習
+# Linux 程序練習
 
 在 WSL 的 Ubuntu 開兩個終端機。終端機 A 用來啟動與停止服務，終端機 B 用來查看服務的 PID（程序編號）。
 

@@ -113,3 +113,5 @@ echo $?
 - [ ] `status.txt` 和 `status-backup.txt` 都存在，內容都是 `status=ready`。
 - [ ] 能從 `ls -l` 指出擁有者的執行權限在哪一格。
 - [ ] 移除 `x` 會出現 `Permission denied`。加回 `x` 後可直接執行腳本，讀到內容且結束碼為 `0`。
+
+完成後可接著做 [[Linux 程序練習]]，在同一個 Ubuntu 環境練習啟動服務、查找 PID 和確認程序退出。
