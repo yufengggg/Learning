@@ -1,6 +1,6 @@
 ---
 type: Learning
-belongs_to: "[[devops_roadmap]]"
+belongs_to: "[[devops/devops-基礎訓練與-gitops-實作計畫]]"
 related_to: "[[git-bash]]"
 ---
 

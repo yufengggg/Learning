@@ -3,7 +3,7 @@ type: Learning
 belongs_to: "[[devops/shell-lab/git-bash]]"
 ---
 
-# 12/23 Bash 腳本練習
+# Bash 腳本練習
 
 今天用 **Git Bash** 寫一支 `read-file.sh`。把檔名傳給腳本，讀取檔案後再用結束碼確認結果。
 

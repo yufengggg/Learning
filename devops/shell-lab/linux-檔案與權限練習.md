@@ -1,8 +1,8 @@
 ---
 type: Learning
-belongs_to: "[[devops_roadmap]]"
+belongs_to: "[[devops/devops-基礎訓練與-gitops-實作計畫]]"
 related_to:
-  - "[[bash-day-2]]"
+  - "[[devops/shell-lab/bash-腳本練習]]"
 ---
 
 #  Linux 檔案與權限練習
@@ -104,7 +104,7 @@ ls -l read-file.sh
 echo $?
 ```
 
-`u+x` 加回擁有者的執行權限，`-rw-r-xr-x` 會變回 `-rwxr-xr-x`。兩個指令都只改擁有者那組的執行格。預期先印出 `status=ready`，再印出結束碼 `0`。若錯誤訊息提到 `bash\r`，依 [[bash-day-2]] 的步驟將腳本副本存成 LF 後再試。
+`u+x` 加回擁有者的執行權限，`-rw-r-xr-x` 會變回 `-rwxr-xr-x`。兩個指令都只改擁有者那組的執行格。預期先印出 `status=ready`，再印出結束碼 `0`。若錯誤訊息提到 `bash\r`，依 [[devops/shell-lab/bash-腳本練習]] 的步驟將腳本副本存成 LF 後再試。
 
 ## 驗收清單
 
